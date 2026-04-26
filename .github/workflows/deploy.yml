@@ -1,0 +1,22 @@
+name: Natro Otomatik Güncelleme
+
+on:
+  push:
+    branches:
+      - main # Eğer ana dalınızın adı 'master' ise burayı master yapın
+
+jobs:
+  web-deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodları Çek
+        uses: actions/checkout@v3
+
+      - name: Dosyaları Sunucuya Gönder
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: 94.73.148.18 # Görseldeki IP adresiniz
+          username: u2487522 # Görseldeki kullanıcı adınız
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: /public_html/ # Sitenin ana dizini
