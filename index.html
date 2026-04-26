@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HK İletişim - Ana Sayfa</title>
+    <link rel="icon" type="image/x-icon" href="images/logo - Kopya.ico" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+/>
+
+    <!-- GSAP CDN for animations -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"
+      defer
+    ></script>
+  </head>
+  <body class="fade-page">
+    <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <img src="images/logo.jpg" alt="HK İletişim Logo" class="logo" />
+    </a>
+
+    <nav class="nav">
+      <a href="#">Ana Sayfa</a>
+      <a href="#services">Hizmetler</a>
+      <a href="#about">Hakkımızda</a>
+      <a href="#contact">İletişim</a>
+    </nav>
+
+    <!-- 🔗 Sosyal Medya Linkleri -->
+    <div class="nav-social">
+      <a href="https://wa.me/905316624545" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+      <a href="https://www.instagram.com/hkiletisim" target="_blank" aria-label="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="mailto:hkiletisimistanbul@gmail.com" aria-label="E-posta">
+        <i class="fas fa-envelope"></i>
+      </a>
+    </div>
+
+    <button class="contact-btn" onclick="location.href='#contact'">
+      Servis Talebi
+    </button>
+    <button class="hamburger" aria-label="menu" onclick="toggleMobileMenu()">
+      ☰
+    </button>
+  </div>
+</header>
+
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-left">
+            <h1 class="hero-title">
+              Cihazınız <span class="accent">emin ellerde</span>
+            </h1>
+            <p class="lead">
+              Telefon, tablet ve bilgisayar tamiri — orijinal/parça garantili,
+              hızlı servis ve veri kurtarma.
+            </p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="iletisim.html"
+                >Onarım Talep Et</a
+              >
+              <button class="btn btn-outline" id="videoTourBtn">
+                Atölyeyi Gör
+              </button>
+            </div>
+            <ul class="features">
+              <li>Hızlı Teşhis</li>
+              <li>Garantili Parça</li>
+              <li>Yerinde & Kargo ile Servis</li>
+            </ul>
+          </div>
+          <div class="hero-right" aria-hidden="true">
+            <div class="device-card floating-card">
+              <h3>Öne Çıkan Onarımlar</h3>
+              <ul>
+                <li>iPhone Ekran Değişimi — <strong>Teklif</strong></li>
+                <li>Android Batarya — <strong>Teklif</strong></li>
+                <li>Notebook Anakart — <strong>Teklif</strong></li>
+              </ul>
+              <div class="mini-badge">Ücretsiz Teşhis</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- <section id="" class="section container">
+        <h2>Hizmetlerimiz</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Ekran & Cam</h3>
+            <p>Ekran değişimi, ön cam onarımı, kaliteli yedek parça.</p>
+          </article>
+          <article class="card">
+            <h3>Batarya Değişimi</h3>
+            <p>Orijinal ve sertifikalı batarya ile test sonrası teslim.</p>
+          </article>
+          <article class="card">
+            <h3>Anakart & Donanım</h3>
+            <p>Mikro lehim, anakart onarımı, yedek parça tedariği.</p>
+          </article>
+        </div>
+      </section> -->
+
+      <section class="section container" id="services">
+        <h2>Hizmetlerimiz</h2>
+        <div class="masonry">
+          <div class="m-item">
+            <img src="images/ekran.jpg" alt="Telefon ekran tamiri" />
+          </div>
+          <div class="m-item">
+            <img src="images/batarya.jpg" alt="Tablet tamiri" />
+          </div>
+          <div class="m-item">
+            <img src="images/yazılım.jpg" alt="Bilgisayar anakart tamiri" />
+          </div>
+          <div class="m-item">
+            <img src="images/anakart.jpg" alt="Teknik servis çalışma masası" />
+          </div>
+          <div class="m-item">
+            <img src="images/arkakamera.jpg" alt="Ekran değişimi işlemi" />
+          </div>
+          <div class="m-item">
+            <img src="images/soket.jpg" alt="Servis cihaz onarımı" />
+          </div>
+          <div class="m-item">
+            <img src="images/mikrofon.jpg" alt="Servis cihaz onarımı" />
+          </div>
+          <div class="m-item">
+            <img src="images/kasa.jpg" alt="Servis cihaz onarımı" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 🔍 Lightbox (gizli modal) -->
+      <div id="lightbox" class="lightbox hidden">
+        <span class="close-btn">&times;</span>
+        <img id="lightbox-img" src="" alt="Büyük Görsel" />
+      </div>
+
+    <section class="section container about">
+  <h2 id="about" class="section-title">Biz Kimiz?</h2>
+
+  <div class="about-intro fade-in">
+       <p>
+      <strong>HK İletişim</strong>, 2010 yılından bu yana cep telefonu, tablet ve bilgisayar
+      tamiri alanında güvenilir ve profesyonel hizmet anlayışıyla faaliyet göstermektedir.
+      Her biri alanında uzman teknisyenlerimizle, teknolojik gelişmeleri yakından takip ederek
+      cihazlarınız için en doğru ve en hızlı çözümleri sunuyoruz.
+    </p>
+
+    <p>
+      Müşterilerimizin memnuniyeti, kuruluşumuzdan bu yana en önemli önceliğimiz olmuştur.
+      Bu nedenle her cihazı kendi cihazımız gibi özenle inceliyor, orijinal yedek parçalarla
+      onarımlar gerçekleştiriyor ve yaptığımız her işlemde kalite garantisi sunuyoruz.
+    </p>
+
+    <p>
+      HK İletişim olarak yalnızca cihaz tamiri değil, aynı zamanda kullanıcılarımızı
+      teknolojiyi doğru ve güvenli şekilde kullanmaları konusunda da bilinçlendirmeyi hedefliyoruz.
+      Her gün yenilenen teknik servis altyapımız, güçlü stok desteğimiz ve modern ekipmanlarımız
+      sayesinde en karmaşık arızalarda bile hızlı çözümler üretebiliyoruz.
+    </p>
+
+    
+
+    <p>
+      Bugün HK İletişim, 10.000’i aşkın mutlu müşteriyle sadece bir teknik servis değil,
+      aynı zamanda teknolojiye güvenli erişimin adresi haline gelmiştir.
+      Geleceğe emin adımlarla ilerlerken, siz değerli müşterilerimizin desteğiyle
+      daha güçlü bir marka olmaya devam ediyoruz.
+    </p>
+  </div>
+  </div>
+
+  <div class="about-timeline">
+    <div class="timeline-step">
+      <div class="timeline-icon">
+        <i class="fa-solid fa-store"></i>
+      </div>
+      <div class="timeline-card">
+        <h3>2015</h3>
+        <p>HK İletişim kuruldu ve ilk mağazamız hizmete girdi.</p>
+      </div>
+    </div>
+
+    <div class="timeline-step">
+      <div class="timeline-icon">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+      </div>
+      <div class="timeline-card">
+        <h3>2020</h3>
+        <p>Yetkili servis ağına katıldık, profesyonel ekipmanlarla yenilendik.</p>
+      </div>
+    </div>
+
+    
+
+    <div class="timeline-step">
+      <div class="timeline-icon">
+        <i class="fa-solid fa-star"></i>
+      </div>
+      <div class="timeline-card">
+        <h3>2025</h3>
+        <p>10.000+ mutlu müşteriyle sektörde lider konuma ulaştık.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <section
+        id="contact"
+        class="container section fade-page"
+        data-visible="true"
+      >
+        <h2 style="text-align: center; margin-bottom: 16px">
+          İletişim & Servis Talebi
+        </h2>
+
+        <div
+          class="contact-grid"
+          style="
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 24px;
+            align-items: start;
+          "
+        >
+          <!-- Sol: Form -->
+          <div
+            class="contact-form-card"
+            style="
+              background: var(--card);
+              padding: 24px;
+              border-radius: var(--radius);
+              box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            "
+          >
+            <p style="color: var(--muted); margin-bottom: 12px">
+              Randevu almak veya cihazınızı göndermek için formu doldurun. Size
+              en kısa sürede dönüş yapacağız.
+            </p>
+
+            <form id="contactForm" class="contact-form">
+              <input id="name" name="name" placeholder="Adınız" required />
+              <input
+                id="phone"
+                name="phone"
+                placeholder="Telefon (05xx xxx xx xx)"
+                required
+              />
+              <select id="device" name="device" class="custom-select">
+                <option value="Telefon">Telefon</option>
+                <option value="Tablet">Tablet</option>
+                <option value="Bilgisayar">Bilgisayar</option>
+              </select>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                placeholder="Arıza açıklaması"
+                required
+              ></textarea>
+
+              <button type="submit" class="btn btn-primary">
+                WhatsApp ile Gönder
+              </button>
+              <div id="formMsg" class="form-msg" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <!-- Sağ: Mağaza Bilgileri -->
+          <aside
+            style="
+              background: var(--card);
+              padding: 24px;
+              border-radius: var(--radius);
+              box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            "
+          >
+            <h3 style="margin-top: 0; font-weight: 800">Mağaza Bilgileri</h3>
+            <div style="color: var(--muted); margin-top: 6px">
+              HK İletişim • Y.Dudullu Mah. Natoyolu Cad. No:174/1 Ümraniye/İstanbul • 
+              
+            </div>
+            <div style="margin-top: 12px; font-weight: 700">
+              📞 Telefon:
+              <a
+                href="tel:+905316624545"
+                style="color: var(--accent); text-decoration: none"
+                >+90 531 662 45 45</a
+              >
+            </div>
+            <div style="margin-top: 10px">
+              ✉️ E-posta:
+              <a
+                href="mailto:hkiletisimistanbul@gmail.com"
+                style="color: var(--accent); text-decoration: none"
+                >hkiletisimistanbul@gmail.com</a
+              >
+            </div>
+
+            <div
+              style="margin-top: 16px; border-radius: 12px; overflow: hidden"
+            >
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3010.6739639048274!2d29.150699276444!3d41.01050881928689!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cacf97663e3e6b%3A0xd217ad7ddc59da15!2zSEsgxLBMRVTEsMWexLBN!5e0!3m2!1str!2str!4v1759855318338!5m2!1str!2str"
+                style="border: 0; width: 100%; height: 200px"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Floating WhatsApp -->
+      <a
+        href="https://wa.me/905439378211"
+        target="_blank"
+        class="floating-whatsapp"
+        aria-label="WhatsApp ile iletişime geç"
+      >
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+          alt="WhatsApp"
+        />
+      </a>
+
+  
+    </main>
+    
+    <div
+      class="floating-whatsapp"
+      id="whatsappBtn"
+      title="Bize WhatsApp'tan yazın"
+    >
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <!-- Sol taraf: Marka -->
+        <div class="footer-brand">
+          <img
+            src="images/logo.jpg"
+            alt="HK İletişim Logo"
+            class="logo-small"
+          />
+          <div>
+            <h3 class="footer-title">HK İletişim</h3>
+            <p class="footer-desc">
+              Telefon, Tablet ve Bilgisayar Tamir Merkezi
+            </p>
+          </div>
+        </div>
+
+        <!-- Orta: Menü -->
+        <nav class="footer-nav">
+          <a href="#hero">Anasayfa</a>
+          <a href="#services">Hizmetler</a>
+          <a href="#about">Hakkımızda</a>
+          <a href="#contact">İletişim</a>
+        </nav>
+
+        <!-- Sağ taraf: Sosyal medya -->
+        <div class="footer-social">
+          <a
+            href="https://wa.me/905316624545"
+            target="_blank"
+            aria-label="WhatsApp"
+          >
+            <i class="fab fa-whatsapp"></i>
+          </a>
+          <a
+            href="https://www.instagram.com/hkiletisim"
+            target="_blank"
+            aria-label="Instagram"
+          >
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="mailto:hkiletisimistanbul@gmail.com aria-label="E-posta">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Alt bilgi -->
+      <div class="footer-bottom">
+        © <span id="year"></span> HK İletişim — Tüm hakları saklıdır.
+      </div>
+    </footer>
+
+    <!-- Font Awesome (ikonlar için) -->
+    <script
+      src="https://kit.fontawesome.com/a2e0e9a97b.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      // Yılı otomatik olarak güncelle
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- modal for video -->
+    <div id="videoModal" class="modal" aria-hidden="true">
+      <div class="modal-inner">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="ratio">
+          <iframe
+            src=""
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js" defer></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
